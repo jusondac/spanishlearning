@@ -2,6 +2,7 @@ class PartsController < ApplicationController
   def show
     @part = Part.includes(:words).find(params[:id])
     @categories = Category.includes(:parts).all
+    @words_json = @part.words.map { |w| { id: w.id, english: w.english, spanish: w.spanish } }.to_json
   end
 
   def check_answer
